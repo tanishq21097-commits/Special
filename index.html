@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Countdown to Magic Day 💖</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffccff, #ffe6e6, #ccffff);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      padding: 50px;
+      color: #ff3399;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px #fff0f5;
+    }
+
+    #countdown {
+      font-size: 2.5em;
+      background-color: #fff0f5;
+      border: 3px dashed #ff99cc;
+      padding: 20px;
+      border-radius: 15px;
+      display: inline-block;
+      margin-bottom: 30px;
+    }
+
+    #message {
+      font-size: 2em;
+      color: #ff66cc;
+      margin-top: 30px;
+      display: none;
+    }
+
+    .sparkles {
+      font-size: 1.5em;
+      color: #ffccff;
+      animation: sparkle 1.5s infinite;
+    }
+
+    @keyframes sparkle {
+      0% { opacity: 0.5; }
+      50% { opacity: 1; }
+      100% { opacity: 0.5; }
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff69b4;
+      font-size: 2em;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌸 Countdown to your day baby😚💕 🌸</h1>
+  <div id="countdown"></div>
+  <div id="message">🎉 Happy Birthday my baby, I love you so much
+    You are the most beautifull being in the whole world.
+    I am so blessed and greatful to have, and I promise you to marry you one day😽💕😽😽😽😽😽😽 🎉</div>
+  <div class="sparkles">✨💖😽</div>
+
+  <!-- Floating Hearts -->
+  <script>
+    const countdownElement = document.getElementById("countdown");
+    const messageElement = document.getElementById("message");
+
+    const targetDate = new Date("September 21, 2025 00:00:00").getTime();
+
+    const updateCountdown = () => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        countdownElement.style.display = "none";
+        messageElement.style.display = "block";
+        messageElement.innerHTML = "🎉 <!-- Your message goes here --> 🎉";
+        clearInterval(timer);
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownElement.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    };
+
+    const timer = setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Floating Hearts Generator
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
